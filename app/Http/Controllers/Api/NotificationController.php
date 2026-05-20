@@ -43,7 +43,11 @@ class NotificationController extends Controller
 
         if ($id !== null) {
             $notification = UserNotification::where('user_id', $user->id)
-                ->findOrFail((int) $id);
+                ->find((int) $id);
+
+            if (!$notification) {
+                return response()->json(['message' => 'Notification not found.'], 404);
+            }
 
             $notification->markAsRead();
 
@@ -75,7 +79,11 @@ class NotificationController extends Controller
 
         if ($id !== null) {
             $notification = UserNotification::where('user_id', $user->id)
-                ->findOrFail((int) $id);
+                ->find((int) $id);
+
+            if (!$notification) {
+                return response()->json(['message' => 'Notification not found.'], 404);
+            }
 
             $notification->delete();
 
