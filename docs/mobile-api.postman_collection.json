@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Demos Platform Mobile API",
-    "description": "Mobile-friendly Postman collection for Sanctum auth, onboarding, public content, and the current DEMOS API surface. Participation endpoints now require full constituent verification (email + location + identity/legacy verified status) and suspended accounts are blocked from login and engagement actions. District insights use imported `district_populations` counts when available, can auto-refresh from Atlas when `DISTRICT_POPULATION_PROVIDER=atlas_stats`, fall back to static demo counts otherwise, and now resolve chamber-aware lower or upper state districts for state bills.",
+    "description": "Mobile-friendly Postman collection for Sanctum auth, onboarding, public content, and the current DEMOS API surface. Participation endpoints now require full constituent verification (email + location + identity/legacy verified status) and suspended accounts are blocked from login and engagement actions. District insights use imported `district_populations` counts when available, can auto-refresh from Atlas when `DISTRICT_POPULATION_PROVIDER=atlas_stats`, fall back to static demo counts otherwise, and now resolve chamber-aware lower or upper state districts for state bills. Bills, amendments, and citizen proposal list and detail endpoints now require auth:sanctum — send the Bearer token on every request. Bill responses include `is_voted` (boolean), amendment and proposal responses include `is_supported` (boolean, renamed from `user_supported`). Vote and support action responses echo back `is_voted`/`is_supported` immediately so clients can update local state without a re-fetch.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -380,7 +380,17 @@
                 }
               ]
             },
-            "description": "List federal and state bills. Optional filters: jurisdiction, jurisdiction_type, search, status, and deadline. `jurisdiction` accepts exact codes like `US` or `CA`, plus `federal` and `state`. `search` also accepts the aliases `q` and `query`."
+            "description": "List federal and state bills. Optional filters: jurisdiction, jurisdiction_type, search, status, and deadline. `jurisdiction` accepts exact codes like `US` or `CA`, plus `federal` and `state`. `search` also accepts the aliases `q` and `query`. Requires Bearer token — each bill in the response includes `is_voted` (true if the authenticated user has cast a vote on that bill).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
@@ -406,7 +416,17 @@
               ],
               "query": []
             },
-            "description": "Fetch a bill with constituent totals, percentages, representative votes, top amendment proposals, whether voting is still open, and the AI-generated `bill.ai_summary_plain` plus `bill.ai_bill_impact` fields. Both AI fields are plain text and capped at 500 characters. User-submitted amendments in `bill.amendments` also include `support_threshold`, pulled from the admin-configured amendment threshold setting."
+            "description": "Fetch a bill with constituent totals, percentages, representative votes, top amendment proposals, whether voting is still open, and the AI-generated `bill.ai_summary_plain` plus `bill.ai_bill_impact` fields. Both AI fields are plain text and capped at 500 characters. User-submitted amendments in `bill.amendments` also include `support_threshold`, pulled from the admin-configured amendment threshold setting. Requires Bearer token — the response includes `bill.is_voted` (true if the authenticated user has cast a vote on this bill).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
@@ -569,7 +589,17 @@
                 }
               ]
             },
-            "description": "List user-submitted amendment proposals for a bill. Optional filters: category and popular."
+            "description": "List user-submitted amendment proposals for a bill. Optional filters: category and popular. Requires Bearer token — each amendment includes `is_supported` (true if the authenticated user supports it).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
@@ -681,7 +711,17 @@
                 }
               ]
             },
-            "description": "List all public user-submitted amendments with pagination. Optional filters: `jurisdiction`, `jurisdiction_type`, `status`, `category`, `popular`, and `per_page`. Multiple `status` and `category` values can be sent as comma-separated strings. Each item includes related `bill`, nested `bill.jurisdiction`, `username`, `submitted_date`, `support_threshold`, derived `status`, and `user_supported`."
+            "description": "List all public user-submitted amendments with pagination. Optional filters: `jurisdiction`, `jurisdiction_type`, `status`, `category`, `popular`, and `per_page`. Multiple `status` and `category` values can be sent as comma-separated strings. Each item includes related `bill`, nested `bill.jurisdiction`, `username`, `submitted_date`, `support_threshold`, derived `status`, and `is_supported` (true if the authenticated user supports the amendment). Requires Bearer token.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
@@ -706,6 +746,17 @@
                 "{{amendment_id}}"
               ],
               "query": []
+            },
+            "description": "Fetch a single amendment with full details. Requires Bearer token — the response includes `is_supported` (true if the authenticated user supports this amendment).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -851,7 +902,17 @@
                 }
               ]
             },
-            "description": "List public citizen proposals with pagination. Optional filters: `jurisdiction`, `jurisdiction_type`, `jurisdiction_focus`, `status`, `category`, `search`, `popular`, and `per_page`. Multiple `status` and `category` values can be sent as comma-separated strings. Each item includes `username`, `submitted_date`, `support_threshold`, derived `status`, derived `jurisdiction_type`, `expires_at`, `days_left`, and `user_supported`."
+            "description": "List public citizen proposals with pagination. Optional filters: `jurisdiction`, `jurisdiction_type`, `jurisdiction_focus`, `status`, `category`, `search`, `popular`, and `per_page`. Multiple `status` and `category` values can be sent as comma-separated strings. Each item includes `username`, `submitted_date`, `support_threshold`, derived `status`, derived `jurisdiction_type`, `expires_at`, `days_left`, and `is_supported` (true if the authenticated user supports the proposal). Requires Bearer token.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
@@ -877,7 +938,17 @@
               ],
               "query": []
             },
-            "description": "Fetch a citizen proposal with proposer details and whether the current user already supports it."
+            "description": "Fetch a citizen proposal with proposer details. Requires Bearer token — the response includes `is_supported` (true if the authenticated user supports this proposal).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         },
         {
