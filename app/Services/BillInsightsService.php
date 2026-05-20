@@ -85,13 +85,32 @@ class BillInsightsService
     public function attachCardStats(Bill $bill, ?User $user = null): Bill
     {
         $bill->setAttribute('card_stats', $this->buildCardStats($bill, $user));
+        $bill->setAttribute('is_voted', $user !== null
+            ? UserVote::where('user_id', $user->id)->where('bill_id', $bill->id)->exists()
+            : false
+        );
 
         return $bill;
     }
 
     public function attachCardStatsToCollection(Collection $bills, ?User $user = null): Collection
     {
-        return $bills->map(fn (Bill $bill) => $this->attachCardStats($bill, $user));
+        $votedBillIds = collect();
+
+        if ($user !== null && $bills->isNotEmpty()) {
+            $votedBillIds = UserVote::query()
+                ->where('user_id', $user->id)
+                ->whereIn('bill_id', $bills->pluck('id'))
+                ->pluck('bill_id')
+                ->flip();
+        }
+
+        return $bills->map(function (Bill $bill) use ($user, $votedBillIds) {
+            $bill->setAttribute('card_stats', $this->buildCardStats($bill, $user));
+            $bill->setAttribute('is_voted', $user !== null ? $votedBillIds->has($bill->id) : false);
+
+            return $bill;
+        });
     }
 
     public function buildCardStats(Bill $bill, ?User $user = null): array

@@ -189,7 +189,7 @@ class CitizenProposalController extends Controller
     {
         $proposal->load('user:id,name');
         $viewerId = auth()->id();
-        $userSupported = auth()->check() ? $proposal->supports()->where('user_id', $viewerId)->exists() : false;
+
         $this->decorateProposals(
             collect([$proposal]),
             (int) Setting::get('proposal_threshold', 5000),
@@ -197,10 +197,7 @@ class CitizenProposalController extends Controller
             $viewerId
         );
 
-        return response()->json([
-            'proposal' => $proposal,
-            'user_supported' => $userSupported,
-        ]);
+        return response()->json(['proposal' => $proposal]);
     }
 
     public function support(Request $request, CitizenProposal $proposal)
@@ -438,7 +435,7 @@ class CitizenProposalController extends Controller
             $proposal->setAttribute('jurisdiction_type', $this->resolveJurisdictionType($proposal->jurisdiction_focus));
             $proposal->setAttribute('expires_at', $expiresAt?->toISOString());
             $proposal->setAttribute('days_left', $daysLeft);
-            $proposal->setAttribute('user_supported', $viewerId !== null ? $supportedIds->has($proposal->id) : false);
+            $proposal->setAttribute('is_supported', $viewerId !== null ? $supportedIds->has($proposal->id) : false);
 
             return $proposal;
         });
