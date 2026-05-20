@@ -130,14 +130,15 @@ class AmendmentController extends Controller
         return response()->json(['message' => 'Amendment proposed.', 'amendment' => $amendment], 201);
     }
 
-    public function show(Amendment $amendment)
+    public function show(Request $request, Amendment $amendment)
     {
         if ($amendment->source !== Amendment::SOURCE_USER) {
             return response()->json(['message' => 'Amendment not found.'], 404);
         }
 
         $amendment->load('user:id,name', 'bill.jurisdiction');
-        $viewerId = auth()->id();
+        $viewer = $request->user('sanctum') ?? $request->user();
+        $viewerId = $viewer?->id;
 
         $this->decorateAmendments(
             collect([$amendment]),
@@ -182,7 +183,7 @@ class AmendmentController extends Controller
             ]);
         }
 
-        return response()->json(['message' => 'Amendment supported.', 'support_count' => $amendment->support_count]);
+        return response()->json(['message' => 'Amendment supported.', 'support_count' => $amendment->support_count, 'is_supported' => true]);
     }
 
     public function unsupport(Request $request, Amendment $amendment)
@@ -208,7 +209,7 @@ class AmendmentController extends Controller
 
         $amendment->refresh();
 
-        return response()->json(['message' => 'Support removed.', 'support_count' => $amendment->support_count]);
+        return response()->json(['message' => 'Support removed.', 'support_count' => $amendment->support_count, 'is_supported' => false]);
     }
 
     private function applyJurisdictionFilters(Builder $query, Request $request): void
