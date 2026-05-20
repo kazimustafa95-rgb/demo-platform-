@@ -320,14 +320,14 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           },
           "event": [
@@ -470,14 +470,14 @@
             },
             "description": "Requires a user with completed location verification. Returns district-scoped participation, vote proportions, and statistical validity data for the selected bill, including `district.registered_voter_count`, `district.chamber`, and `district.population_source` metadata. State bill insights now prefer `state_lower_district` for house or assembly bills and `state_upper_district` for senate bills, while still accepting legacy `state_district` users as fallback. Imported `district_populations` records override the static demo fallback when available, and Atlas-backed installs can auto-sync live counts before falling back.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         },
@@ -521,14 +521,14 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         },
@@ -556,17 +556,17 @@
               ],
               "query": []
             },
+            "description": "Remove the current user's vote while the bill remains open for constituent voting. Suspended accounts receive HTTP 423.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "Remove the current user's vote while the bill remains open for constituent voting. Suspended accounts receive HTTP 423."
+              ]
+            }
           }
         },
         {
@@ -646,25 +646,25 @@
               ],
               "query": []
             },
-              "description": "Requires full constituent verification and a non-suspended account. User amendments now require `title`, `amendment_text`, and `category`. `submitted_at` is set automatically, and amendment responses include `username` and `submitted_date` for mobile display. Amendment text must be 50-70 words and amendments close once the bill has been officially voted.",
-              "body": {
-                "mode": "raw",
-                "raw": "{\n  \"title\": \"Monthly transparency updates\",\n  \"amendment_text\": \"Add a requirement that every implementing agency publish monthly progress updates, budget impacts, public meeting dates, and a plain-language summary before any final rule takes effect. This amendment improves transparency, gives residents time to respond, helps lawmakers compare promised outcomes with actual delivery, and creates a clear record of delays, costs, and measurable community impact.\",\n  \"category\": \"transparency\"\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
+            "description": "Requires full constituent verification and a non-suspended account. User amendments now require `title`, `amendment_text`, and `category`. `submitted_at` is set automatically, and amendment responses include `username` and `submitted_date` for mobile display. Amendment text must be 50-70 words and amendments close once the bill has been officially voted.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Monthly transparency updates\",\n  \"amendment_text\": \"Add a requirement that every implementing agency publish monthly progress updates, budget impacts, public meeting dates, and a plain-language summary before any final rule takes effect. This amendment improves transparency, gives residents time to respond, helps lawmakers compare promised outcomes with actual delivery, and creates a clear record of delays, costs, and measurable community impact.\",\n  \"category\": \"transparency\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
                 }
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         }
@@ -799,16 +799,16 @@
               ],
               "query": []
             },
-            "description": "Requires full constituent verification and a non-suspended account.",
+            "description": "Requires full constituent verification and a non-suspended account. The amendment owner receives a push notification and an in-app notification when someone supports their amendment.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         },
@@ -836,17 +836,17 @@
               ],
               "query": []
             },
+            "description": "Remove the current user's amendment support record. Suspended accounts receive HTTP 423.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "Remove the current user's amendment support record. Suspended accounts receive HTTP 423."
+              ]
+            }
           }
         }
       ]
@@ -1004,14 +1004,14 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         },
@@ -1039,16 +1039,16 @@
               ],
               "query": []
             },
-            "description": "Requires full constituent verification and a non-suspended account.",
+            "description": "Requires full constituent verification and a non-suspended account. The proposal owner receives a push notification and an in-app notification when someone supports their proposal.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         },
@@ -1076,17 +1076,266 @@
               ],
               "query": []
             },
+            "description": "Remove the current user's proposal support record. Suspended accounts receive HTTP 423.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": [
+                "{{base_url}}"
               ],
-              "type": "bearer"
+              "path": [
+                "api",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "unread",
+                  "disabled": true
+                },
+                {
+                  "key": "per_page",
+                  "value": "20",
+                  "disabled": true
+                }
+              ]
             },
-            "description": "Remove the current user's proposal support record. Suspended accounts receive HTTP 423."
+            "description": "Paginated list of the authenticated user's in-app notifications. Each notification includes `id`, `title`, `message`, `type`, `data`, `is_read`, `read_at`, and `created_at`. The response also includes `unread_count` (total unread across all pages). Filter with `?status=unread` or `?status=read`. Notification types: `bill_published`, `amendment_submitted`, `proposal_submitted`, `amendment_supported`, `proposal_supported`, `system`.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/read",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "read"
+              ],
+              "query": []
+            },
+            "description": "Mark a single notification as read by passing its `id`. Returns the updated notification object.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{notification_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark All Notifications Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications/read",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "read"
+              ],
+              "query": []
+            },
+            "description": "Mark every unread notification for the authenticated user as read in a single call. Pass `scope=all` — omitting both `id` and `scope` returns HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"all\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ],
+              "query": []
+            },
+            "description": "Delete a single notification by `id`. Omitting both `id` and `scope` returns HTTP 422.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{notification_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete All Notifications",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ],
+              "query": []
+            },
+            "description": "Clear the entire notification history for the authenticated user by passing `scope=all`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"all\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
           }
         }
       ]
@@ -1189,6 +1438,7 @@
               ],
               "query": []
             },
+            "description": "Report an amendment or citizen proposal for moderation. Suspended accounts are blocked from reporting.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"reportable_type\": \"{{reportable_type}}\",\n  \"reportable_id\": \"{{reportable_id}}\",\n  \"reason\": \"spam\",\n  \"description\": \"This item appears to be off-topic and looks like spam.\"\n}",
@@ -1199,16 +1449,15 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "Report an amendment or citizen proposal for moderation. Suspended accounts are blocked from reporting."
+              ]
+            }
           }
         }
       ]
@@ -1238,17 +1487,17 @@
               ],
               "query": []
             },
+            "description": "Fetch the authenticated mobile profile, including `profile_information`, `verification_status`, top-level `email_preferences`, top-level `push_notification_preferences`, onboarding progress, identity verification status, suspension details, and profile image URLs at `profile_photo_url`, `profile_image_url`, and `profile_information.profile_photo_url`.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-              "description": "Fetch the authenticated mobile profile, including `profile_information`, `verification_status`, top-level `email_preferences`, top-level `push_notification_preferences`, onboarding progress, identity verification status, suspension details, and profile image URLs at `profile_photo_url`, `profile_image_url`, and `profile_information.profile_photo_url`."
+              ]
+            }
           }
         },
         {
@@ -1278,6 +1527,7 @@
               ],
               "query": []
             },
+            "description": "Update the authenticated user's profile information. Supports `name`/`full_name`, `email`, `phone_number`/`phone`, `address`/`street_address`, `country`, `state`, `district`, `zip_code`/`postal_code`, and `notification_preferences` for backward-compatible generic settings storage. For profile photos, use the separate multipart request below. Changing the email clears email verification until the new address is verified.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"full_name\": \"Sarah J. Johnson\",\n  \"email\": \"sarah.updated@email.com\",\n  \"phone\": \"(555) 987-6543\",\n  \"street_address\": \"900 Civic Center Plaza\",\n  \"district\": \"Metro City\",\n  \"state\": \"California\",\n  \"zip_code\": \"90001\",\n  \"notification_preferences\": {\n    \"push\": true,\n    \"email\": false\n  }\n}",
@@ -1288,480 +1538,479 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Profile With Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user",
+              "host": [
+                "{{base_url}}"
               ],
-              "type": "bearer"
+              "path": [
+                "api",
+                "user"
+              ],
+              "query": []
             },
-              "description": "Update the authenticated user's profile information. Supports `name`/`full_name`, `email`, `phone_number`/`phone`, `address`/`street_address`, `country`, `state`, `district`, `zip_code`/`postal_code`, and `notification_preferences` for backward-compatible generic settings storage. For profile photos, use the separate multipart request below. Changing the email clears email verification until the new address is verified."
-            }
-          },
-          {
-            "name": "Update Profile With Image",
-            "request": {
-              "method": "POST",
-              "header": [
+            "description": "Upload or replace the current profile image using multipart form-data. Use `POST /api/user` for file uploads because raw multipart `PUT` uploads are not reliable in PHP. Send the image file as `profile_image`. To remove the image without uploading a new one, send `remove_profile_image=true` to the standard profile update endpoint.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
                 {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                }
-              ],
-              "url": {
-                "raw": "{{base_url}}/api/user",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user"
-                ],
-                "query": []
-              },
-              "body": {
-                "mode": "formdata",
-                "formdata": [
-                  {
-                    "key": "full_name",
-                    "value": "Sarah J. Johnson",
-                    "type": "text"
-                  },
-                  {
-                    "key": "phone",
-                    "value": "(555) 987-6543",
-                    "type": "text"
-                  },
-                  {
-                    "key": "profile_image",
-                    "type": "file",
-                    "src": ""
-                  }
-                ]
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Upload or replace the current profile image using multipart form-data. Use `POST /api/user` for file uploads because raw multipart `PUT` uploads are not reliable in PHP. Send the image file as `profile_image`. To remove the image without uploading a new one, send `remove_profile_image=true` to the standard profile update endpoint."
-            }
-          },
-          {
-            "name": "Get Privacy Settings",
-            "request": {
-              "method": "GET",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                }
-              ],
-              "url": {
-                "raw": "{{base_url}}/api/user/privacy-settings",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "privacy-settings"
-                ],
-                "query": []
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Fetch the mobile Privacy Settings page payload, including privacy policy links and account/privacy control actions."
-            }
-          },
-          {
-            "name": "Get Email Preferences",
-            "request": {
-              "method": "GET",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                }
-              ],
-              "url": {
-                "raw": "{{base_url}}/api/user/email-preferences",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "email-preferences"
-                ],
-                "query": []
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Fetch the mobile-ready email preferences payload, including the summary copy, normalized toggle values, and section metadata for each email setting."
-            }
-          },
-          {
-            "name": "Update Email Preferences",
-            "request": {
-              "method": "PUT",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
+                  "key": "full_name",
+                  "value": "Sarah J. Johnson",
                   "type": "text"
                 },
                 {
-                  "key": "Content-Type",
-                  "value": "application/json",
-                  "type": "text"
-                }
-              ],
-              "url": {
-                "raw": "{{base_url}}/api/user/email-preferences",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "email-preferences"
-                ],
-                "query": []
-              },
-              "body": {
-                "mode": "raw",
-                "raw": "{\n  \"account_updates\": true,\n  \"security_alerts\": true,\n  \"reminders\": true,\n  \"promotions\": false,\n  \"newsletter\": false\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Update one or more email-preference toggles. Supported fields are `account_updates`, `security_alerts`, `reminders`, `promotions`, and `newsletter`."
-            }
-          },
-          {
-            "name": "Get Notification Preferences",
-            "request": {
-              "method": "GET",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                }
-              ],
-              "url": {
-                "raw": "{{base_url}}/api/user/notification-preferences",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "notification-preferences"
-                ],
-                "query": []
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Fetch the mobile-ready push notification settings payload, including summary copy, normalized toggle values, and item metadata for each alert type."
-            }
-          },
-          {
-            "name": "Update Notification Preferences",
-            "request": {
-              "method": "PUT",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
+                  "key": "phone",
+                  "value": "(555) 987-6543",
                   "type": "text"
                 },
                 {
-                  "key": "Content-Type",
-                  "value": "application/json",
-                  "type": "text"
+                  "key": "profile_image",
+                  "type": "file",
+                  "src": ""
                 }
-              ],
-              "url": {
-                "raw": "{{base_url}}/api/user/notification-preferences",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "notification-preferences"
-                ],
-                "query": []
-              },
-              "body": {
-                "mode": "raw",
-                "raw": "{\n  \"bill_updates\": true,\n  \"significance_alerts\": true,\n  \"weekly_digest\": false,\n  \"proposal_activity\": true,\n  \"representative_updates\": false\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
                 }
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Update one or more push notification toggles. Supported fields are `bill_updates`, `significance_alerts`, `weekly_digest`, `proposal_activity`, and `representative_updates`."
+              ]
             }
-          },
-          {
-            "name": "Register Notification Device",
-            "request": {
-              "method": "POST",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json",
-                  "type": "text"
-                }
+          }
+        },
+        {
+          "name": "Get Privacy Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/privacy-settings",
+              "host": [
+                "{{base_url}}"
               ],
-              "url": {
-                "raw": "{{base_url}}/api/user/notification-devices",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "notification-devices"
-                ],
-                "query": []
-              },
-              "body": {
-                "mode": "raw",
-                "raw": "{\n  \"device_token\": \"{{notification_device_token}}\",\n  \"platform\": \"ios\",\n  \"device_name\": \"iPhone 15\",\n  \"app_version\": \"1.0.0\",\n  \"notifications_enabled\": true\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Register or update the current device's FCM token for push notifications."
-            }
-          },
-          {
-            "name": "Remove Notification Device",
-            "request": {
-              "method": "DELETE",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json",
-                  "type": "text"
-                }
+              "path": [
+                "api",
+                "user",
+                "privacy-settings"
               ],
-              "url": {
-                "raw": "{{base_url}}/api/user/notification-devices",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "notification-devices"
-                ],
-                "query": []
-              },
-              "body": {
-                "mode": "raw",
-                "raw": "{\n  \"device_token\": \"{{notification_device_token}}\"\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
+              "query": []
+            },
+            "description": "Fetch the mobile Privacy Settings page payload, including privacy policy links and account/privacy control actions.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
                 }
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Remove a previously registered FCM device token for the authenticated user."
+              ]
             }
-          },
-          {
-            "name": "Send Test Notification",
-            "request": {
-              "method": "POST",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json",
-                  "type": "text"
-                }
+          }
+        },
+        {
+          "name": "Get Email Preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/email-preferences",
+              "host": [
+                "{{base_url}}"
               ],
-              "url": {
-                "raw": "{{base_url}}/api/user/notification-test",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user",
-                  "notification-test"
-                ],
-                "query": []
-              },
-              "body": {
-                "mode": "raw",
-                "raw": "{\n  \"type\": \"bill_updates\",\n  \"title\": \"Bill status changed\",\n  \"body\": \"A bill you follow has moved forward.\",\n  \"device_token\": \"{{notification_device_token}}\"\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Send a Firebase Cloud Messaging test push to the authenticated user's registered device tokens. The selected notification type must be enabled for the user."
-            }
-          },
-          {
-            "name": "Delete Account",
-            "request": {
-              "method": "DELETE",
-              "header": [
-                {
-                  "key": "Accept",
-                  "value": "application/json",
-                  "type": "text"
-                },
-                {
-                  "key": "Content-Type",
-                  "value": "application/json",
-                  "type": "text"
-                }
+              "path": [
+                "api",
+                "user",
+                "email-preferences"
               ],
-              "url": {
-                "raw": "{{base_url}}/api/user",
-                "host": [
-                  "{{base_url}}"
-                ],
-                "path": [
-                  "api",
-                  "user"
-                ],
-                "query": []
-              },
-              "body": {
-                "mode": "raw",
-                "raw": "{\n  \"password\": \"{{mobile_password}}\"\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
+              "query": []
+            },
+            "description": "Fetch the mobile-ready email preferences payload, including the summary copy, normalized toggle values, and section metadata for each email setting.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
                 }
-              },
-              "auth": {
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{auth_token}}",
-                    "type": "string"
-                  }
-                ],
-                "type": "bearer"
-              },
-              "description": "Soft-delete the authenticated user account and revoke all active Sanctum tokens. Send either `password` or `current_password` to confirm the delete action."
+              ]
             }
-          },
+          }
+        },
+        {
+          "name": "Update Email Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/email-preferences",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "user",
+                "email-preferences"
+              ],
+              "query": []
+            },
+            "description": "Update one or more email-preference toggles. Supported fields are `account_updates`, `security_alerts`, `reminders`, `promotions`, and `newsletter`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_updates\": true,\n  \"security_alerts\": true,\n  \"reminders\": true,\n  \"promotions\": false,\n  \"newsletter\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Notification Preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/notification-preferences",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "user",
+                "notification-preferences"
+              ],
+              "query": []
+            },
+            "description": "Fetch the mobile-ready push notification settings payload, including summary copy, normalized toggle values, and item metadata for each alert type.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Notification Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/notification-preferences",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "user",
+                "notification-preferences"
+              ],
+              "query": []
+            },
+            "description": "Update one or more push notification toggles. Supported fields are `bill_updates`, `significance_alerts`, `weekly_digest`, `proposal_activity`, and `representative_updates`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bill_updates\": true,\n  \"significance_alerts\": true,\n  \"weekly_digest\": false,\n  \"proposal_activity\": true,\n  \"representative_updates\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Register Notification Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/notification-devices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "user",
+                "notification-devices"
+              ],
+              "query": []
+            },
+            "description": "Register or update the current device's FCM token for push notifications.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"device_token\": \"{{notification_device_token}}\",\n  \"platform\": \"ios\",\n  \"device_name\": \"iPhone 15\",\n  \"app_version\": \"1.0.0\",\n  \"notifications_enabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove Notification Device",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/notification-devices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "user",
+                "notification-devices"
+              ],
+              "query": []
+            },
+            "description": "Remove a previously registered FCM device token for the authenticated user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"device_token\": \"{{notification_device_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send Test Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user/notification-test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "user",
+                "notification-test"
+              ],
+              "query": []
+            },
+            "description": "Send a Firebase Cloud Messaging test push to the authenticated user's registered device tokens. The selected notification type must be enabled for the user.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"bill_updates\",\n  \"title\": \"Bill status changed\",\n  \"body\": \"A bill you follow has moved forward.\",\n  \"device_token\": \"{{notification_device_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "user"
+              ],
+              "query": []
+            },
+            "description": "Soft-delete the authenticated user account and revoke all active Sanctum tokens. Send either `password` or `current_password` to confirm the delete action.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{mobile_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
         {
           "name": "Save Location (Manual)",
           "request": {
@@ -1801,14 +2050,14 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         },
@@ -1851,14 +2100,14 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
+              ]
             }
           }
         },
@@ -1886,17 +2135,17 @@
               ],
               "query": []
             },
+            "description": "Create or resume the authenticated user's Persona inquiry and return a one-time verification URL. When Persona is enabled, this is the next onboarding step after email and location verification.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "Create or resume the authenticated user's Persona inquiry and return a one-time verification URL. When Persona is enabled, this is the next onboarding step after email and location verification."
+              ]
+            }
           },
           "event": [
             {
@@ -1941,6 +2190,7 @@
               ],
               "query": []
             },
+            "description": "Sync the latest Persona inquiry result into the DEMOS backend. Pass the inquiry ID returned by the start endpoint, or leave the saved variable in place to reuse the most recent stored inquiry for the authenticated user.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"inquiry_id\": \"{{persona_inquiry_id}}\"\n}",
@@ -1951,16 +2201,15 @@
               }
             },
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "Sync the latest Persona inquiry result into the DEMOS backend. Pass the inquiry ID returned by the start endpoint, or leave the saved variable in place to reuse the most recent stored inquiry for the authenticated user."
+              ]
+            }
           },
           "event": [
             {
@@ -1998,17 +2247,17 @@
               ],
               "query": []
             },
+            "description": "List the current user's bill votes with related bill records.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "List the current user's bill votes with related bill records."
+              ]
+            }
           }
         },
         {
@@ -2034,17 +2283,17 @@
               ],
               "query": []
             },
+            "description": "List the current user's amendment and citizen proposal support records.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "List the current user's amendment and citizen proposal support records."
+              ]
+            }
           }
         },
         {
@@ -2070,17 +2319,17 @@
               ],
               "query": []
             },
+            "description": "List the current user's submitted amendments and citizen proposals.",
             "auth": {
+              "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
                   "value": "{{auth_token}}",
                   "type": "string"
                 }
-              ],
-              "type": "bearer"
-            },
-            "description": "List the current user's submitted amendments and citizen proposals."
+              ]
+            }
           }
         },
         {
@@ -2106,256 +2355,7 @@
               ],
               "query": []
             },
-            "auth": {
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_token}}",
-                  "type": "string"
-                }
-              ],
-              "type": "bearer"
-            },
-            "description": "List federal and state representatives resolved from the user's stored districts, including the chamber-aware lower and upper state districts when available."
-          }
-        }
-      ]
-    },
-    {
-      "name": "Notifications",
-      "item": [
-        {
-          "name": "List Notifications",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/notifications",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "notifications"
-              ],
-              "query": [
-                {
-                  "key": "status",
-                  "value": "unread",
-                  "disabled": true
-                },
-                {
-                  "key": "per_page",
-                  "value": "20",
-                  "disabled": true
-                }
-              ]
-            },
-            "description": "Paginated list of the authenticated user's in-app notifications. Each notification includes `id`, `title`, `message`, `type`, `data`, `is_read`, `read_at`, and `created_at`. The response also includes `unread_count` (total unread across all pages). Filter with `?status=unread` or `?status=read`. Notification types: `bill_published`, `amendment_submitted`, `proposal_submitted`, `amendment_supported`, `proposal_supported`, `system`.",
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mark Notification(s) Read",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/notifications/read",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "notifications",
-                "read"
-              ],
-              "query": []
-            },
-            "description": "Mark one or all notifications as read. Pass `id` to mark a single notification, or `scope=all` to mark every unread notification for the user at once. Omitting both returns HTTP 422.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id\": {{notification_id}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Mark All Notifications Read",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/notifications/read",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "notifications",
-                "read"
-              ],
-              "query": []
-            },
-            "description": "Mark every unread notification for the authenticated user as read in a single call.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"scope\": \"all\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Delete Notification",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/notifications",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "notifications"
-              ],
-              "query": []
-            },
-            "description": "Delete a single notification by `id`. Pass `scope=all` instead to clear the entire notification history for the user.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"id\": {{notification_id}}\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{auth_token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Delete All Notifications",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/notifications",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "notifications"
-              ],
-              "query": []
-            },
-            "description": "Clear the entire notification history for the authenticated user.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"scope\": \"all\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "description": "List federal and state representatives resolved from the user's stored districts, including the chamber-aware lower and upper state districts when available.",
             "auth": {
               "type": "bearer",
               "bearer": [
