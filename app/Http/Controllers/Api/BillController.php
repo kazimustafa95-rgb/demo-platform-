@@ -34,7 +34,7 @@ class BillController extends Controller
         $this->applySearchFilter($query, $request);
 
         $bills = $query->paginate(20);
-        $viewer = $this->resolveOptionalViewer($request);
+        $viewer = $request->user();
 
         $bills->setCollection(
             $billInsightsService->attachCardStatsToCollection($bills->getCollection(), $viewer)
@@ -139,7 +139,7 @@ class BillController extends Controller
             'ai_bill_impact',
         ]);
 
-        $viewer = $this->resolveOptionalViewer($request);
+        $viewer = $request->user();
         $userVote = $viewer ? $bill->userVotes()->where('user_id', $viewer->id)->first() : null;
 
         $bill->setAttribute('is_voted', $userVote !== null);

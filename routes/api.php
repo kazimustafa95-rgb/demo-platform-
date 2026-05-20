@@ -23,17 +23,18 @@ Route::prefix('auth')->group(function () {
     Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
 });
 
-Route::get('/bills', [BillController::class, 'index']);
-Route::get('/bills/{bill}', [BillController::class, 'show']);
-Route::get('/bills/{bill}/amendments', [AmendmentController::class, 'index']);
-Route::get('/amendments', [AmendmentController::class, 'all']);
-Route::get('/amendments/{amendment}', [AmendmentController::class, 'show']);
-Route::get('/citizen-proposals', [CitizenProposalController::class, 'index']);
-Route::get('/citizen-proposals/{proposal}', [CitizenProposalController::class, 'show']);
 Route::get('/content', [ManagedContentController::class, 'index']);
 Route::get('/content/pages/{slug}', [ManagedContentController::class, 'show']);
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/bills', [BillController::class, 'index']);
+    Route::get('/bills/{bill}', [BillController::class, 'show']);
+    Route::get('/bills/{bill}/amendments', [AmendmentController::class, 'index']);
+    Route::get('/amendments', [AmendmentController::class, 'all']);
+    Route::get('/amendments/{amendment}', [AmendmentController::class, 'show']);
+    Route::get('/citizen-proposals', [CitizenProposalController::class, 'index']);
+    Route::get('/citizen-proposals/{proposal}', [CitizenProposalController::class, 'show']);
+
     Route::get('/user', [UserController::class, 'show']);
     Route::post('/user', [UserController::class, 'update']);
     Route::put('/user', [UserController::class, 'update']);
