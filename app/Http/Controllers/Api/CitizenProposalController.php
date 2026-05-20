@@ -35,7 +35,7 @@ class CitizenProposalController extends Controller
         }
 
         $proposals = $query->paginate($this->resolvePerPage($request))->withQueryString();
-        $viewer = $this->resolveOptionalViewer($request);
+        $viewer = $request->user();
 
         $proposals->setCollection(
             $this->decorateProposals(
@@ -188,7 +188,7 @@ class CitizenProposalController extends Controller
     public function show(Request $request, CitizenProposal $proposal)
     {
         $proposal->load('user:id,name');
-        $viewer = $this->resolveOptionalViewer($request);
+        $viewer = $request->user();
         $viewerId = $viewer?->id;
 
         $this->decorateProposals(
