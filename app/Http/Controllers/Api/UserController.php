@@ -361,44 +361,59 @@ class UserController extends Controller
             ], 422);
         }
 
-        $devices = $user->notificationDevices()
-            ->where('notifications_enabled', true)
-            ->when($request->filled('device_token'), function ($query) use ($request) {
-                $query->where('device_token', trim((string) $request->input('device_token')));
-            })
-            ->get();
-
-        if ($devices->isEmpty()) {
-            return response()->json([
-                'message' => 'No registered notification devices were found for this user.',
-            ], 422);
-        }
-
         $title = trim((string) $request->input('title')) ?: $preferenceDefinitions[$type]['title'];
         $body = trim((string) $request->input('body')) ?: 'This is a test notification from DEMOS.';
         $sent = [];
         $failed = [];
 
-        foreach ($devices as $device) {
+        $rawToken = trim((string) $request->input('device_token', ''));
+
+        if ($rawToken !== '') {
+            // Send directly to the provided token without requiring it to be registered
             try {
                 $sent[] = [
-                    'device_token' => $device->device_token,
+                    'device_token' => $rawToken,
                     'response' => $firebaseMessagingService->sendToDevice(
-                        $device->device_token,
+                        $rawToken,
                         $title,
                         $body,
-                        [
-                            'type' => $type,
-                            'test' => true,
-                            'user_id' => $user->id,
-                        ]
+                        ['type' => $type, 'test' => true, 'user_id' => $user->id]
                     ),
                 ];
             } catch (\Throwable $exception) {
                 $failed[] = [
-                    'device_token' => $device->device_token,
+                    'device_token' => $rawToken,
                     'message' => $exception->getMessage(),
                 ];
+            }
+        } else {
+            $devices = $user->notificationDevices()
+                ->where('notifications_enabled', true)
+                ->get();
+
+            if ($devices->isEmpty()) {
+                return response()->json([
+                    'message' => 'No registered notification devices were found for this user. Provide a device_token to send directly.',
+                ], 422);
+            }
+
+            foreach ($devices as $device) {
+                try {
+                    $sent[] = [
+                        'device_token' => $device->device_token,
+                        'response' => $firebaseMessagingService->sendToDevice(
+                            $device->device_token,
+                            $title,
+                            $body,
+                            ['type' => $type, 'test' => true, 'user_id' => $user->id]
+                        ),
+                    ];
+                } catch (\Throwable $exception) {
+                    $failed[] = [
+                        'device_token' => $device->device_token,
+                        'message' => $exception->getMessage(),
+                    ];
+                }
             }
         }
 
