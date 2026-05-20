@@ -35,7 +35,7 @@ class AmendmentController extends Controller
         }
 
         $amendments = $query->paginate($this->resolvePerPage($request))->withQueryString();
-        $viewer = $request->user('sanctum') ?? $request->user();
+        $viewer = $this->resolveOptionalViewer($request);
 
         $amendments->setCollection(
             $this->decorateAmendments(
@@ -67,7 +67,7 @@ class AmendmentController extends Controller
         }
 
         $amendments = $query->paginate($this->resolvePerPage($request))->withQueryString();
-        $viewer = $request->user('sanctum') ?? $request->user();
+        $viewer = $this->resolveOptionalViewer($request);
 
         $amendments->setCollection(
             $this->decorateAmendments(
@@ -137,7 +137,7 @@ class AmendmentController extends Controller
         }
 
         $amendment->load('user:id,name', 'bill.jurisdiction');
-        $viewer = $request->user('sanctum') ?? $request->user();
+        $viewer = $this->resolveOptionalViewer($request);
         $viewerId = $viewer?->id;
 
         $this->decorateAmendments(
