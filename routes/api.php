@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\BillController;
 use App\Http\Controllers\Api\CitizenProposalController;
 use App\Http\Controllers\Api\IdentityVerificationController;
 use App\Http\Controllers\Api\ManagedContentController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\MobileAuthController;
@@ -70,4 +71,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user/supports', [UserController::class, 'supports']);
     Route::get('/user/submissions', [UserController::class, 'submissions']);
     Route::get('/user/representatives', [UserController::class, 'representatives']);
+
+    Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::put('/notifications/read', [NotificationController::class, 'markRead']);
+    Route::delete('/notifications', [NotificationController::class, 'destroy']);
 });

@@ -116,6 +116,11 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
         return $this->hasMany(NotificationDevice::class);
     }
 
+    public function userNotifications()
+    {
+        return $this->hasMany(UserNotification::class);
+    }
+
     public function hasCompletedLocation(): bool
     {
         return filled($this->federal_district)

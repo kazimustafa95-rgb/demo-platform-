@@ -6,6 +6,7 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
+use App\Models\NotificationDevice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
@@ -134,6 +135,11 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $user = $request->user();
+
+        $deviceToken = trim((string) $request->input('device_token', ''));
+        if ($deviceToken !== '') {
+            $user->notificationDevices()->where('device_token', $deviceToken)->delete();
+        }
 
         if ($user->currentAccessToken()) {
             $user->currentAccessToken()->delete();

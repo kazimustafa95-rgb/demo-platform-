@@ -7,7 +7,9 @@ use App\Models\Amendment;
 use App\Models\AmendmentSupport;
 use App\Models\Bill;
 use App\Models\Setting;
+use App\Models\UserNotification;
 use App\Rules\WordCountBetween;
+use App\Services\NotificationService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -15,6 +17,8 @@ use Illuminate\Support\Facades\Validator;
 
 class AmendmentController extends Controller
 {
+    public function __construct(private readonly NotificationService $notifications) {}
+
     public function all(Request $request)
     {
         $query = Amendment::query()
@@ -181,6 +185,19 @@ class AmendmentController extends Controller
                 'threshold_reached' => true,
                 'threshold_reached_at' => now(),
             ]);
+        }
+
+        // Notify amendment owner (skip if they are the one supporting their own amendment)
+        $owner = $amendment->user;
+        if ($owner && $owner->id !== $user->id) {
+            $this->notifications->send(
+                $owner,
+                'Your amendment received a new support',
+                "{$user->name} supported your amendment \"{$amendment->title}\".",
+                UserNotification::TYPE_AMENDMENT_SUPPORTED,
+                ['amendment_id' => (string) $amendment->id, 'bill_id' => (string) $amendment->bill_id],
+                'proposal_activity'
+            );
         }
 
         return response()->json(['message' => 'Amendment supported.', 'support_count' => $amendment->support_count, 'is_supported' => true]);
