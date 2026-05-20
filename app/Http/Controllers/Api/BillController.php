@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Bill;
 use App\Models\Setting;
+use App\Models\UserNotification;
 use App\Models\UserVote;
-use App\Services\BillAiContentService;
 use App\Rules\WordCountBetween;
+use App\Services\BillAiContentService;
 use App\Services\BillInsightsService;
+use App\Services\NotificationService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -16,6 +18,7 @@ use Illuminate\Validation\Rule;
 
 class BillController extends Controller
 {
+    public function __construct(private readonly NotificationService $notifications) {}
     public function index(Request $request, BillInsightsService $billInsightsService)
     {
         $query = Bill::query()->with('jurisdiction');
@@ -205,6 +208,21 @@ class BillController extends Controller
         $userVote = UserVote::updateOrCreate(
             ['user_id' => $user->id, 'bill_id' => $bill->id],
             ['vote' => $input['vote'], 'comment' => $input['comment']]
+        );
+
+        $voteLabel = match ($input['vote']) {
+            'in_favor' => 'in favor',
+            'against'  => 'against',
+            default    => 'abstain',
+        };
+
+        $this->notifications->send(
+            $user,
+            'Vote recorded',
+            "Your vote \"{$voteLabel}\" on \"{$bill->title}\" has been recorded.",
+            UserNotification::TYPE_VOTE_RECORDED,
+            ['bill_id' => (string) $bill->id, 'vote' => $input['vote']],
+            'bill_updates'
         );
 
         return response()->json(['message' => 'Vote recorded.', 'vote' => $userVote, 'is_voted' => true]);
