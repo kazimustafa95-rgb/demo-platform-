@@ -7,7 +7,9 @@ use App\Models\Bill;
 use App\Models\CitizenProposal;
 use App\Models\ProposalSupport;
 use App\Models\Setting;
+use App\Models\UserNotification;
 use App\Rules\ValidJurisdictionFocus;
+use App\Services\NotificationService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -16,6 +18,8 @@ use Illuminate\Support\Facades\Validator;
 
 class CitizenProposalController extends Controller
 {
+    public function __construct(private readonly NotificationService $notifications) {}
+
     public function index(Request $request)
     {
         $query = CitizenProposal::query()
@@ -229,6 +233,19 @@ class CitizenProposalController extends Controller
                 'threshold_reached' => true,
                 'threshold_reached_at' => now(),
             ]);
+        }
+
+        // Notify proposal owner (skip if they are supporting their own proposal)
+        $owner = $proposal->user;
+        if ($owner && $owner->id !== $user->id) {
+            $this->notifications->send(
+                $owner,
+                'Your proposal received a new support',
+                "{$user->name} supported your proposal \"{$proposal->title}\".",
+                UserNotification::TYPE_PROPOSAL_SUPPORTED,
+                ['proposal_id' => (string) $proposal->id],
+                'proposal_activity'
+            );
         }
 
         return response()->json(['message' => 'Proposal supported.', 'support_count' => $proposal->support_count, 'is_supported' => true]);
