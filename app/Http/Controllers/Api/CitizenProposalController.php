@@ -185,10 +185,11 @@ class CitizenProposalController extends Controller
         return response()->json(['message' => 'Proposal submitted.', 'proposal' => $proposal], 201);
     }
 
-    public function show(CitizenProposal $proposal)
+    public function show(Request $request, CitizenProposal $proposal)
     {
         $proposal->load('user:id,name');
-        $viewerId = auth()->id();
+        $viewer = $request->user('sanctum') ?? $request->user();
+        $viewerId = $viewer?->id;
 
         $this->decorateProposals(
             collect([$proposal]),
@@ -230,7 +231,7 @@ class CitizenProposalController extends Controller
             ]);
         }
 
-        return response()->json(['message' => 'Proposal supported.', 'support_count' => $proposal->support_count]);
+        return response()->json(['message' => 'Proposal supported.', 'support_count' => $proposal->support_count, 'is_supported' => true]);
     }
 
     public function unsupport(Request $request, CitizenProposal $proposal)
@@ -252,7 +253,7 @@ class CitizenProposalController extends Controller
 
         $proposal->refresh();
 
-        return response()->json(['message' => 'Support removed.', 'support_count' => $proposal->support_count]);
+        return response()->json(['message' => 'Support removed.', 'support_count' => $proposal->support_count, 'is_supported' => false]);
     }
 
     private function normalizeJurisdictionFocus(mixed $value): string

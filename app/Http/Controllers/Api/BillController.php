@@ -103,7 +103,7 @@ class BillController extends Controller
         return in_array($type, ['federal', 'state'], true) ? $type : null;
     }
 
-    public function show(Bill $bill, BillAiContentService $billAiContentService)
+    public function show(Request $request, Bill $bill, BillAiContentService $billAiContentService)
     {
         $amendmentSupportThreshold = (int) Setting::get('amendment_threshold', 1000);
 
@@ -139,9 +139,8 @@ class BillController extends Controller
             'ai_bill_impact',
         ]);
 
-        $userVote = auth()->check()
-            ? $bill->userVotes()->where('user_id', auth()->id())->first()
-            : null;
+        $viewer = $request->user('sanctum') ?? $request->user();
+        $userVote = $viewer ? $bill->userVotes()->where('user_id', $viewer->id)->first() : null;
 
         $bill->setAttribute('is_voted', $userVote !== null);
 
@@ -208,7 +207,7 @@ class BillController extends Controller
             ['vote' => $input['vote'], 'comment' => $input['comment']]
         );
 
-        return response()->json(['message' => 'Vote recorded.', 'vote' => $userVote]);
+        return response()->json(['message' => 'Vote recorded.', 'vote' => $userVote, 'is_voted' => true]);
     }
 
     public function deleteVote(Request $request, Bill $bill)
@@ -232,7 +231,7 @@ class BillController extends Controller
             $userVote->delete();
         }
 
-        return response()->json(['message' => 'Vote removed.']);
+        return response()->json(['message' => 'Vote removed.', 'is_voted' => false]);
     }
 
     public function insights(Request $request, Bill $bill, BillInsightsService $billInsightsService)
