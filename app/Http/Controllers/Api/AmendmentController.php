@@ -54,8 +54,9 @@ class AmendmentController extends Controller
 
     public function index(Request $request, Bill $bill)
     {
-        $query = $bill->amendments()
+        $query = Amendment::query()
             ->with(['user:id,name', 'bill.jurisdiction'])
+            ->where('bill_id', $bill->id)
             ->userGenerated()
             ->where('hidden', false);
 
