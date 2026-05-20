@@ -186,6 +186,15 @@ class CitizenProposalController extends Controller
             $user->id
         );
 
+        $this->notifications->send(
+            $user,
+            'Proposal submitted',
+            "Your proposal \"{$proposal->title}\" has been submitted successfully.",
+            UserNotification::TYPE_PROPOSAL_SUBMITTED,
+            ['proposal_id' => (string) $proposal->id],
+            'proposal_activity'
+        );
+
         return response()->json(['message' => 'Proposal submitted.', 'proposal' => $proposal], 201);
     }
 

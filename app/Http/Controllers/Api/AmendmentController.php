@@ -132,6 +132,15 @@ class AmendmentController extends Controller
 
         $amendment->load('user:id,name');
 
+        $this->notifications->send(
+            $user,
+            'Amendment submitted',
+            "Your amendment \"{$amendment->title}\" has been submitted successfully.",
+            UserNotification::TYPE_AMENDMENT_SUBMITTED,
+            ['amendment_id' => (string) $amendment->id, 'bill_id' => (string) $bill->id],
+            'proposal_activity'
+        );
+
         return response()->json(['message' => 'Amendment proposed.', 'amendment' => $amendment], 201);
     }
 

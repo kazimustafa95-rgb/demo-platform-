@@ -13,6 +13,7 @@ class UserNotification extends Model
     const TYPE_PROPOSAL_SUBMITTED = 'proposal_submitted';
     const TYPE_AMENDMENT_SUPPORTED = 'amendment_supported';
     const TYPE_PROPOSAL_SUPPORTED = 'proposal_supported';
+    const TYPE_VOTE_RECORDED = 'vote_recorded';
     const TYPE_SYSTEM = 'system';
 
     protected $fillable = [
