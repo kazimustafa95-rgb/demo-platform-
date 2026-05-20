@@ -143,6 +143,8 @@ class BillController extends Controller
             ? $bill->userVotes()->where('user_id', auth()->id())->first()
             : null;
 
+        $bill->setAttribute('is_voted', $userVote !== null);
+
         $voteTotals = [
             'in_favor' => $bill->userVotes()->where('vote', 'in_favor')->count(),
             'against' => $bill->userVotes()->where('vote', 'against')->count(),

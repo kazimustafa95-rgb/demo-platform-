@@ -138,17 +138,14 @@ class AmendmentController extends Controller
 
         $amendment->load('user:id,name', 'bill.jurisdiction');
         $viewerId = auth()->id();
-        $userSupported = auth()->check() ? $amendment->supports()->where('user_id', $viewerId)->exists() : false;
+
         $this->decorateAmendments(
             collect([$amendment]),
             (int) Setting::get('amendment_threshold', 1000),
             $viewerId
         );
 
-        return response()->json([
-            'amendment' => $amendment,
-            'user_supported' => $userSupported,
-        ]);
+        return response()->json(['amendment' => $amendment]);
     }
 
     public function support(Request $request, Amendment $amendment)
@@ -350,7 +347,7 @@ class AmendmentController extends Controller
         return $amendments->map(function (Amendment $amendment) use ($supportThreshold, $viewerId, $supportedIds) {
             $amendment->setAttribute('support_threshold', $supportThreshold);
             $amendment->setAttribute('status', $this->resolveStatus($amendment));
-            $amendment->setAttribute('user_supported', $viewerId !== null ? $supportedIds->has($amendment->id) : false);
+            $amendment->setAttribute('is_supported', $viewerId !== null ? $supportedIds->has($amendment->id) : false);
 
             return $amendment;
         });
