@@ -95,6 +95,10 @@ trap cleanup EXIT
 
 if [ "$PULL" -eq 1 ]; then
     step "Pulling latest code ($BRANCH)"
+    # composer install runs "artisan filament:upgrade", which republishes these
+    # committed assets and leaves them modified. They are generated files, so
+    # discard those changes before checking for real local edits.
+    git checkout -- public/css/filament public/js/filament public/fonts/filament
     if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
         git status --short --untracked-files=no
         fail "Server has local changes to tracked files. Commit them in the repo or run 'git checkout -- .' on the server, then deploy again."
